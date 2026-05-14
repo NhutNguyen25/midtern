@@ -1,0 +1,79 @@
+🧠 1. Luồng chạy tổng thể (QUAN TRỌNG NHẤT)
+👉 Khi bạn chạy:
+npm start
+Nó sẽ chạy theo flow này:
+index.html
+   ↓
+src/index.js
+   ↓
+<App /> (App.js)
+   ↓
+Render UI ra trình duyệt
+
+
+📂 2. Giải thích từng file chính
+🔹 public/index.html
+
+👉 Đây là file HTML gốc
+<div id="root"></div>
+✔️ React sẽ “gắn” toàn bộ app vào cái div này
+🔹 src/index.js (CỬA VÀO CHÍNH)
+
+File này cực kỳ quan trọng:
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+
+👉 Ý nghĩa:
+Lấy <div id="root">
+Render component App vào đó
+
+👉 Hiểu đơn giản:
+index.js = người khởi động app
+🔹 src/App.js (TRÁI TIM APP)
+Bạn đang mở file này 👇
+function App() {
+  return (
+    <div className="App">
+      ...
+    </div>
+  );
+}
+
+👉 Đây là component chính
+✔️ Mọi UI bạn học sau này đều bắt đầu từ đây
+🔹 src/App.css
+👉 Style cho App
+🔹 src/index.css
+👉 CSS global (áp dụng toàn bộ app)
+🔹 src/reportWebVitals.js
+👉 Dùng để đo performance (có thể bỏ qua lúc mới học)
+🔹 src/setupTests.js
+👉 Dùng cho test (chưa cần quan tâm)
+
+⚙️ 3. Khi bạn sửa code thì chuyện gì xảy ra?
+
+Ví dụ bạn sửa:
+<h1>Hello React</h1>
+
+👉 Flow:
+Bạn save file
+   ↓
+Webpack (CRA) detect thay đổi
+   ↓
+Rebuild lại code
+   ↓
+Browser auto reload
+
+✔️ Bạn thấy ngay kết quả → gọi là Hot Reload
+
+🔥 4. Tóm tắt workflow SIÊU NGẮN
+index.html → index.js → App.js → UI
+
+💡 5. Cách hiểu đơn giản (dễ nhớ)
+index.html → cái khung
+index.js → bật app
+App.js → nội dung chính
+các file khác → phụ trợ
