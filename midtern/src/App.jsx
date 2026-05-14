@@ -9,12 +9,12 @@ function App() {
   const [summarise, setSummarise] = useState('');
   const [rank, setRank] = useState('');
 
-  // hàm handleCalculate khi ấn nút tính toán
-  const handleCalculate = () => {
-    const const1 = Number(semester1);
-    const const2 = Number(semester2);
+  // hàm handleOK khi ấn nút tính toán
+  const handleOK = () => {
+    const s1 = Number(semester1);
+    const s2 = Number(semester2);
     // ktr hợp lệ 
-    if (isNaN(const1) || isNaN(const2) || const1 < 0 || const1 > 10 || const2 < 0 || const2 > 10) {
+    if (isNaN(s1) || isNaN(s2) || s1 < 0 || s1 > 10 || s2 < 0 || s2 > 10) {
       alert('Vui lòng nhập điểm hợp lệ (0-10)');
       return;
     }
@@ -23,11 +23,11 @@ function App() {
     let result = 0;
     // xét điều kiện theo năm
       if (year === '1') {
-        result = (const1 + const2) / 2;
+        result = (s1 + s2) / 2;
       } else if (year === '2') {
-        result = (const1 + const2) / 3;
+        result = (s1 + s2) / 3;
       } else {
-        result = (const1 + const2) / 2;
+        result = (s1 + s2) / 2;
       }
 
       // cập nhật kết quả vào State
@@ -56,7 +56,10 @@ function App() {
 
   // giao diện người dùng
   return (
+    <div style={{ 
+      backgroundColor: '#fdf5e6', display: 'flex', justifyContent: 'center', alignItems: 'center', fontFamily: 'Arial, sans-serif'}}>
     <div className="container" style={{ padding: '100px', maxWidth: '500px', margin: '0 auto' }}>
+      
       <h1 style={{ fontWeight: '400', color: 'blue' }}>BANG DIEM CUA EM</h1>
 
       <div style={{ marginBottom: '10px' }}>
@@ -100,9 +103,10 @@ function App() {
       )}
 
       <div style={{ marginTop: '15px' }}>
-        <button onClick={handleCalculate} style={{ marginRight: '10px', padding: '10px 30px' }}>OK</button>
+        <button onClick={handleOK} style={{ marginRight: '10px', padding: '10px 30px' }}>OK</button>
         <button onClick={handleCancel} style={{ padding: '10px 30px' }}>Cancel</button>
       </div>
+    </div>
     </div>
   );
 }
