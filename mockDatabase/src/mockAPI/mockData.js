@@ -2,7 +2,7 @@ export const mockDatabase = {
   categories: [
     { id: 1, name: 'Hoa sinh nhat', description: 'Nhung bo hoa tuoi sang, de tang ban be va nguoi than.' },
     { id: 2, name: 'Hoa khai truong', description: 'Ke hoa va gio hoa co tong mau noi bat cho ngay mo ban.' },
-    { id: 3, name: 'Hoa tinh yeu', description: 'Hoa hong, tulip va cac mau hoa lang man.' },
+    { id: 3, name: 'Hoa tinh yeu', description: 'Hoa hong, tulip va cac mau hoa lang man.' },   
   ],
   products: [
     { id: 1, name: 'Bo hong pastel', price: 350000, oldPrice: 420000, categoryId: 1, image: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=800&q=80', rating: 4.8, sold: 126, isHot: true },
@@ -13,3 +13,4 @@ export const mockDatabase = {
     { id: 6, name: 'Bo lavender', price: 580000, oldPrice: 650000, categoryId: 3, image: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80', rating: 4.8, sold: 81, isHot: false },
   ],
 };
+ 
